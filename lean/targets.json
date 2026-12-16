@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-040058-9CFB-ReciprocalDistancesToSmallerPrimesHaveInfiniteLimsup",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "074306b10a9c270cbf3b60fe63b491043447526682f86820f0ca00fa66ca27fc",
+      "source": {
+        "revision": "7244d4f631ac224ca3aec3d4dd0048ea9db49ff2",
+        "path": "README.md",
+        "sha256": "7bffd8730d8f029a42fad0b9ba793834897ff4c8b58b3eb77badae321837b196",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 8, printed p. 62, equation (1), and printed p. 63, right-hand assertion of equation (3).",
+        "prior_credit": "Erdős credits N. G. de Bruijn, Pál Turán, and himself for studying the reciprocal sum. This conjecture appears in Erdős’s 1977 publication. Tao suggested a route conditional on the Hardy–Littlewood prime tuples conjecture in 2025. Left to Solve records formal reductions with the principal number-theoretic step still open."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each natural number $n$, define the reciprocal sum of the distances from $n$ to smaller primes by\n\n$$f(n)=\\sum_{\\substack{p<n\\\\p\\text{ prime}}}\\frac{1}{n-p}$$\n\nDoes this sequence have infinite upper limit?\n\n$$\\limsup_{n\\to\\infty} f(n)=+\\infty$$\n\nEquivalently, for every real threshold $M$ and every natural-number cutoff $N$, must some $n\\ge N$ satisfy $f(n)>M$?\n\n$$\\forall M\\in\\mathbb R\\;\\forall N\\in\\mathbb N\\;\\exists n\\in\\mathbb N,\\quad n\\ge N\\ \\text{and}\\ f(n)>M$$",
+          "title": "Erdős Problem 950 (ii) — Infinite limsup of the reciprocal sum of distances to smaller primes",
+          "value": "The formal statement specifies a prime-weighted sum whose values must exceed every real threshold at arbitrarily large natural indices. It fixes the index, strict summation cutoff and extended-real upper limit in a single verifiable proposition."
+        },
+        "zh": {
+          "statement": "对每个自然数 $n$，定义 $n$ 与较小素数之差的倒数和\n\n$$f(n)=\\sum_{\\substack{p<n\\\\p\\text{ 为素数}}}\\frac{1}{n-p}$$\n\n这个数列的上极限是否为正无穷？\n\n$$\\limsup_{n\\to\\infty} f(n)=+\\infty$$\n\n等价地，对任意实数阈值 $M$ 和任意自然数截点 $N$，是否总存在 $n\\ge N$ 使 $f(n)>M$？\n\n$$\\forall M\\in\\mathbb R\\;\\forall N\\in\\mathbb N\\;\\exists n\\in\\mathbb N,\\quad n\\ge N\\ \\text{且}\\ f(n)>M$$",
+          "title": "埃尔德什第 950 题（二）　到较小素数的距离倒数和有无穷上极限",
+          "value": "形式化把序列下标、严格截断的素数求和域及扩展实数上极限写成一个可核验命题，明确要求任意阈值在任意晚的尾部均能被超过。"
+        }
+      }
+    }
+  }
 }
