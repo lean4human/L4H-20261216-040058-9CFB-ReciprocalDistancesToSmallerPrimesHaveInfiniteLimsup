@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $n$, define the reciprocal sum of the distances from $n$ to smaller primes by\n\n$$f(n)=\\sum_{\\substack{p<n\\\\p\\text{ prime}}}\\frac{1}{n-p}$$",
+      "id": "prime-reciprocal-sum",
+      "lean_fragment": "let f : ℕ → ℝ := fun n =>\n  Finset.sum ((Finset.range n).filter Nat.Prime)\n    (fun p => (1 : ℝ) / ((n : ℝ) - (p : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cutoff $n$ ranges over all natural numbers. Each prime $p<n$ occurs once in the sum, and an empty sum equals zero.",
+      "id": "indices-and-empty-sum",
+      "lean_fragment": "let f : ℕ → ℝ := fun n =>\n  Finset.sum ((Finset.range n).filter Nat.Prime)\n    (fun p => (1 : ℝ) / ((n : ℝ) - (p : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does this sequence have infinite upper limit?\n\n$$\\limsup_{n\\to\\infty} f(n)=+\\infty$$",
+      "id": "infinite-upper-limit",
+      "lean_fragment": "Filter.limsup (fun n : ℕ => (f n : EReal)) Filter.atTop = ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for every real threshold $M$ and every natural-number cutoff $N$, must some $n\\ge N$ satisfy $f(n)>M$?\n\n$$\\forall M\\in\\mathbb R\\;\\forall N\\in\\mathbb N\\;\\exists n\\in\\mathbb N,\\quad n\\ge N\\ \\text{and}\\ f(n)>M$$",
+      "id": "threshold-and-cutoff",
+      "lean_fragment": "Filter.limsup (fun n : ℕ => (f n : EReal)) Filter.atTop = ⊤",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7244d4f631ac224ca3aec3d4dd0048ea9db49ff2",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the real reciprocal sum over primes strictly below a natural index and asks whether its extended-real upper limit is positive infinity. Equivalently, every tail contains a value above each real threshold.",
+      "credit": "Paul Erdős stated the conjecture in 1977 and credited N. G. de Bruijn and Pál Turán alongside himself for studying the sum. Terence Tao suggested a route via the Hardy–Littlewood prime tuples conjecture in 2025.",
+      "motivation": "A prime close to the index contributes more than a distant prime. Erdős asks whether the combined contributions can exceed any prescribed size arbitrarily far along the sequence.",
+      "statement": "For each natural number $n$, define the reciprocal sum of the distances from $n$ to smaller primes by\n\n$$f(n)=\\sum_{\\substack{p<n\\\\p\\text{ prime}}}\\frac{1}{n-p}$$\n\nDoes this sequence have infinite upper limit?\n\n$$\\limsup_{n\\to\\infty} f(n)=+\\infty$$\n\nEquivalently, for every real threshold $M$ and every natural-number cutoff $N$, must some $n\\ge N$ satisfy $f(n)>M$?\n\n$$\\forall M\\in\\mathbb R\\;\\forall N\\in\\mathbb N\\;\\exists n\\in\\mathbb N,\\quad n\\ge N\\ \\text{and}\\ f(n)>M$$",
+      "title": "Erdős Problem 950 (ii) — Infinite limsup of the reciprocal sum of distances to smaller primes"
+    },
+    "zh": {
+      "contribution": "Lean 目标对每个自然数下标定义较小素数的实数倒数和，并写出上极限等于扩展实数的正无穷。等价地，给定任意实数阈值和自然数截点，总能在该尾部找到一项超过阈值。",
+      "credit": "保罗·埃尔德什在 1977 年的文章中提出猜想，并记载德布鲁因、图兰和他本人共同研究了该倒数和。陶哲轩在 2025 年提出可借助 Hardy–Littlewood 素数元组猜想的研究思路。",
+      "motivation": "素数离下标越近，倒数贡献越大。埃尔德什问这些贡献加起来，能否在任意晚的位置超过给定的阈值。",
+      "statement": "对每个自然数 $n$，定义 $n$ 与较小素数之差的倒数和\n\n$$f(n)=\\sum_{\\substack{p<n\\\\p\\text{ 为素数}}}\\frac{1}{n-p}$$\n\n这个数列的上极限是否为正无穷？\n\n$$\\limsup_{n\\to\\infty} f(n)=+\\infty$$\n\n等价地，对任意实数阈值 $M$ 和任意自然数截点 $N$，是否总存在 $n\\ge N$ 使 $f(n)>M$？\n\n$$\\forall M\\in\\mathbb R\\;\\forall N\\in\\mathbb N\\;\\exists n\\in\\mathbb N,\\quad n\\ge N\\ \\text{且}\\ f(n)>M$$",
+      "title": "埃尔德什第 950 题（二）　到较小素数的距离倒数和有无穷上极限"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-040058-9CFB-ReciprocalDistancesToSmallerPrimesHaveInfiniteLimsup",
+  "review_scope": {
+    "boundary_cases": "n=0、1、2 时严格小于 n 的素数集合为空，空和为零。任何入选 p 均满足 n−p>0。自然数尾部包含 n=N，有限初始项不影响上极限。",
+    "correspondence": {
+      "conclusion": "Filter.limsup 在自然数 atTop 上取上极限，等号右边的 EReal 顶元表示正无穷。",
+      "correspondence": "上极限等于所有自然数尾部的上确界之下确界。任一尾部有实数上界 M 会把上极限压到 M 以下或等于 M。每个尾部均越过所有实数阈值时，各尾部上确界为正无穷，取下确界仍为正无穷。",
+      "definitions": "对自然数 n，用 Finset.range n 枚举 p<n，经 Nat.Prime 筛选，在实数中求和 1/(n−p)，各素数只计一次。",
+      "hypotheses": "命题无外加假设。n 遍历全部自然数，素性条件施于求和下标 p。扩展实数只用于表达上极限。",
+      "reviewer": "site-review-T6UPR-7A-oK9ZCNbudOo2-Edy8XHiizIM_GX3acx-Dw",
+      "scope": "对应式（3）右半。式（3）左半、第 63 页的小 o 猜想和相邻的素数分布问题各有自己的命题。",
+      "source_statement": "Erdős 1977 年原刊第 8 节，印刷第 62 页式（1）定义 f，第 63 页 “It is likely that” 下式（3）右半提出 f 的上极限为正无穷。"
+    },
+    "dependencies": "冻结文件导入 Mathlib 并在命题内定义 f。对应关系使用 Finset.range、Nat.Prime 和自然数 atTop 的尾部上确界公式，独立于素数分布猜想。",
+    "domains": "n、p、N 属于自然数，M 与有限倒数和 f(n) 属于实数，取上极限时 f(n) 嵌入 EReal。正性与严格大小关系在该嵌入下保持。",
+    "nonvacuity": "任意 N 的尾部都包含 N，任意阈值可取正实数且无上界。归约中的自然数阈值版本可借助阿基米德性选取大于给定 M 的自然数，把非严格不等式转成严格越界。",
+    "preparer": "site-publication-7244d4f631ac224ca3aec3d4dd0048ea9db49ff2",
+    "reviewer": "site-review-T6UPR-7A-oK9ZCNbudOo2-Edy8XHiizIM_GX3acx-Dw",
+    "source_sha256": "7bffd8730d8f029a42fad0b9ba793834897ff4c8b58b3eb77badae321837b196",
+    "target_digest": "074306b10a9c270cbf3b60fe63b491043447526682f86820f0ca00fa66ca27fc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section 8, printed p. 62, equation (1), and printed p. 63, right-hand assertion of equation (3).",
+    "path": "README.md",
+    "prior_credit": "Erdős credits N. G. de Bruijn, Pál Turán, and himself for studying the reciprocal sum. This conjecture appears in Erdős’s 1977 publication. Tao suggested a route conditional on the Hardy–Littlewood prime tuples conjecture in 2025. Left to Solve records formal reductions with the principal number-theoretic step still open.",
+    "revision": "7244d4f631ac224ca3aec3d4dd0048ea9db49ff2",
+    "sha256": "7bffd8730d8f029a42fad0b9ba793834897ff4c8b58b3eb77badae321837b196"
+  },
+  "source_digest": "7bffd8730d8f029a42fad0b9ba793834897ff4c8b58b3eb77badae321837b196",
+  "sources": {
+    "README.md": {
+      "sha256": "7bffd8730d8f029a42fad0b9ba793834897ff4c8b58b3eb77badae321837b196"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet f : ℕ → ℝ := fun n =>\n  Finset.sum ((Finset.range n).filter Nat.Prime)\n    (fun p => (1 : ℝ) / ((n : ℝ) - (p : ℝ)))\nFilter.limsup (fun n : ℕ => (f n : EReal)) Filter.atTop = ⊤\n\n)\n",
+    "state": "preparing",
+    "target_digest": "074306b10a9c270cbf3b60fe63b491043447526682f86820f0ca00fa66ca27fc"
+  },
+  "target_id": "proposition"
+}

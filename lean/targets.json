@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "074306b10a9c270cbf3b60fe63b491043447526682f86820f0ca00fa66ca27fc",
-      "source": {
-        "revision": "7244d4f631ac224ca3aec3d4dd0048ea9db49ff2",
-        "path": "README.md",
-        "sha256": "7bffd8730d8f029a42fad0b9ba793834897ff4c8b58b3eb77badae321837b196",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Section 8, printed p. 62, equation (1), and printed p. 63, right-hand assertion of equation (3).",
-        "prior_credit": "Erdős credits N. G. de Bruijn, Pál Turán, and himself for studying the reciprocal sum. This conjecture appears in Erdős’s 1977 publication. Tao suggested a route conditional on the Hardy–Littlewood prime tuples conjecture in 2025. Left to Solve records formal reductions with the principal number-theoretic step still open."
-      },
       "reading": {
         "en": {
           "statement": "For each natural number $n$, define the reciprocal sum of the distances from $n$ to smaller primes by\n\n$$f(n)=\\sum_{\\substack{p<n\\\\p\\text{ prime}}}\\frac{1}{n-p}$$\n\nDoes this sequence have infinite upper limit?\n\n$$\\limsup_{n\\to\\infty} f(n)=+\\infty$$\n\nEquivalently, for every real threshold $M$ and every natural-number cutoff $N$, must some $n\\ge N$ satisfy $f(n)>M$?\n\n$$\\forall M\\in\\mathbb R\\;\\forall N\\in\\mathbb N\\;\\exists n\\in\\mathbb N,\\quad n\\ge N\\ \\text{and}\\ f(n)>M$$",
@@ -35,7 +23,43 @@
           "title": "埃尔德什第 950 题（二）　到较小素数的距离倒数和有无穷上极限",
           "value": "形式化把序列下标、严格截断的素数求和域及扩展实数上极限写成一个可核验命题，明确要求任意阈值在任意晚的尾部均能被超过。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=0、1、2 时严格小于 n 的素数集合为空，空和为零。任何入选 p 均满足 n−p>0。自然数尾部包含 n=N，有限初始项不影响上极限。",
+        "correspondence": {
+          "conclusion": "Filter.limsup 在自然数 atTop 上取上极限，等号右边的 EReal 顶元表示正无穷。",
+          "correspondence": "上极限等于所有自然数尾部的上确界之下确界。任一尾部有实数上界 M 会把上极限压到 M 以下或等于 M。每个尾部均越过所有实数阈值时，各尾部上确界为正无穷，取下确界仍为正无穷。",
+          "definitions": "对自然数 n，用 Finset.range n 枚举 p<n，经 Nat.Prime 筛选，在实数中求和 1/(n−p)，各素数只计一次。",
+          "hypotheses": "命题无外加假设。n 遍历全部自然数，素性条件施于求和下标 p。扩展实数只用于表达上极限。",
+          "reviewer": "site-review-T6UPR-7A-oK9ZCNbudOo2-Edy8XHiizIM_GX3acx-Dw",
+          "scope": "对应式（3）右半。式（3）左半、第 63 页的小 o 猜想和相邻的素数分布问题各有自己的命题。",
+          "source_statement": "Erdős 1977 年原刊第 8 节，印刷第 62 页式（1）定义 f，第 63 页 “It is likely that” 下式（3）右半提出 f 的上极限为正无穷。"
+        },
+        "dependencies": "冻结文件导入 Mathlib 并在命题内定义 f。对应关系使用 Finset.range、Nat.Prime 和自然数 atTop 的尾部上确界公式，独立于素数分布猜想。",
+        "domains": "n、p、N 属于自然数，M 与有限倒数和 f(n) 属于实数，取上极限时 f(n) 嵌入 EReal。正性与严格大小关系在该嵌入下保持。",
+        "evidence": {
+          "audit_sha256": "888a740cc057d294a19667e3d5060e153f37884207e230c419ccc87cfc618e20",
+          "owner_pull_request": 1,
+          "proposal_sha256": "53ea9c18f72d53953a4298c652c66d80503af2d13ca75e3fe2959f63ab839572"
+        },
+        "nonvacuity": "任意 N 的尾部都包含 N，任意阈值可取正实数且无上界。归约中的自然数阈值版本可借助阿基米德性选取大于给定 M 的自然数，把非严格不等式转成严格越界。",
+        "preparer": "site-publication-7244d4f631ac224ca3aec3d4dd0048ea9db49ff2",
+        "reviewer": "site-review-T6UPR-7A-oK9ZCNbudOo2-Edy8XHiizIM_GX3acx-Dw",
+        "source_sha256": "7bffd8730d8f029a42fad0b9ba793834897ff4c8b58b3eb77badae321837b196",
+        "target_digest": "074306b10a9c270cbf3b60fe63b491043447526682f86820f0ca00fa66ca27fc"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 8, printed p. 62, equation (1), and printed p. 63, right-hand assertion of equation (3).",
+        "path": "README.md",
+        "prior_credit": "Erdős credits N. G. de Bruijn, Pál Turán, and himself for studying the reciprocal sum. This conjecture appears in Erdős’s 1977 publication. Tao suggested a route conditional on the Hardy–Littlewood prime tuples conjecture in 2025. Left to Solve records formal reductions with the principal number-theoretic step still open.",
+        "revision": "7244d4f631ac224ca3aec3d4dd0048ea9db49ff2",
+        "sha256": "7bffd8730d8f029a42fad0b9ba793834897ff4c8b58b3eb77badae321837b196"
+      },
+      "state": "ready",
+      "target_digest": "074306b10a9c270cbf3b60fe63b491043447526682f86820f0ca00fa66ca27fc"
     }
   }
 }
