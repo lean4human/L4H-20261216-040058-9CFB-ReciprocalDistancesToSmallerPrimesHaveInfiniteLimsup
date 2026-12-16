@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n 本身即使是素数也不属于 Finset.range n。n=3 时仅 p=2 入选，得到 f(3)=1。",
+      "clause": "prime-reciprocal-sum",
+      "conclusion": "冻结定义的值为原刊第 62 页式（1）的有限倒数和，并保持 n、p 的符号次序。",
+      "definitions": "Finset.range n 的成员恰为自然数 p<n，Nat.Prime 谓词筛出素数，实数除法构成逐项倒数。",
+      "dependencies": "这一条使用 Mathlib 的 Finset.range、Finset.filter、Nat.Prime 和实数减法及除法。",
+      "hypotheses": "p<n 保证把 n、p 转入实数后 n−p>0。原刊式（1）与冻结公式均采用这个严格截断。",
+      "nonvacuity": "n=4 时选择 p=2、3 两项，得到 f(4)=3/2，这检验了集合遍历与按距离取倒数。",
+      "quantifiers": "每个自然数 n 都有一项 f(n)，每一项遍历有限集合内满足 p<n 且 p 为素数的自然数 p。",
+      "scope_and_credit": "原刊第 62 页在式（1）前把该函数的研究归于 de Bruijn、Turán 和 Erdős 三人。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0、1、2 时没有严格更小的素数。p=2 首次在 n=3 入选，故始端没有零分母。",
+      "clause": "indices-and-empty-sum",
+      "conclusion": "自然数参数、单次计数和空和约定与中英假设一致，也为序列的前几个值给出明确含义。",
+      "definitions": "Finset 的求和每个成员恰计一次，空集合的有限和定义等于实数零。",
+      "dependencies": "这条约定来自 ℕ 和 Finset 的现有定义。序列首项的有限补全保留 atTop 下的上极限。",
+      "hypotheses": "冻结函数以自然数为参数，允许零与合数，素性过滤只施于 p，分母由严格截断保持为正。",
+      "nonvacuity": "取合数 n=4 和 p=3 可见合数项参与目标中的尾部，且合法求和集合确实可以非空。",
+      "quantifiers": "正文的 n 遍历所有自然数，p 的限制在每一项内部，目标对整个自然数序列取上极限。",
+      "scope_and_credit": "原刊式（1）用 n 书写一般项，印刷第 63 页另行讨论 f(p)，据此可区分全序列与素数下标序列。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "实数值嵌入扩展实数后均有限。若某个尾部有有限上界，上极限也至多为该上界。",
+      "clause": "infinite-upper-limit",
+      "conclusion": "印刷第 63 页式（3）右半的 lim sup f(n)=∞ 与冻结等式同向，保留了原文断言的真假。",
+      "definitions": "f n 的实数值被嵌入 EReal 后取 Filter.limsup，EReal 的顶元正是正无穷。",
+      "dependencies": "上极限的尾部公式来自 Mathlib 的自然数 atTop 上极限定义。该定义比较只需顺序和完备性。",
+      "hypotheses": "目标等式没有额外前提，局部定义 f 直接使用式（1）的有限和，原刊右半也未加入条件。",
+      "nonvacuity": "有限均值和二阶矩允许稀疏大值，也容许恒等于 1 的模型，故只有式（2）时右半的真假尚不能推出。",
+      "quantifiers": "Filter.atTop 用自然数所有尾部描述 n 趋于无穷，原刊右半的下标和两种题面的 n 均相同。",
+      "scope_and_credit": "原刊 “It is likely that” 支持 conjecture。Tao 在 2025 年讨论的是基于 Hardy–Littlewood 素数元组猜想的思路。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许 n=N 对应尾部闭端点。若 f(n)=M，只能说明达到阈值，必须另有值严格超过它。",
+      "clause": "threshold-and-cutoff",
+      "conclusion": "若有一对 M、N 的尾部无严格越界，则 f(n)≤M 在该尾部成立。反之，每个尾部无实数上界时，上极限为正无穷。",
+      "definitions": "atTop 的尾部是 {n | N≤n}。其扩展实数上确界为顶元，当且仅当该尾部的 f 值超过每个实阈值。",
+      "dependencies": "等价关系使用 EReal 上确界与 Filter.limsup 的尾部公式。以自然数阈值代替实数阈值时，还使用阿基米德性。",
+      "hypotheses": "阈值可以是任意实数，N 可以是任意自然数。f 各项均为有限实数，实数阈值足以判定尾部上确界是否为顶元。",
+      "nonvacuity": "给一个下标或只在固定的有限区间超过阈值均不足以满足全称截点量词。每个尾部都非空且含任意大的下标。",
+      "quantifiers": "正文依次量化实数阈值 M、自然数截点 N，再取自然数 n≥N，且同一个 n 必须满足 f(n)>M。",
+      "scope_and_credit": "阈值式是对 Erdős 右半的等价展开。Left to Solve 两个归约列出的有理数越界目标仍是开放步骤。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "53ea9c18f72d53953a4298c652c66d80503af2d13ca75e3fe2959f63ab839572",
+  "repository": "lean4human/L4H-20261216-040058-9CFB-ReciprocalDistancesToSmallerPrimesHaveInfiniteLimsup",
+  "reviewer_operation": "site-review-T6UPR-7A-oK9ZCNbudOo2-Edy8XHiizIM_GX3acx-Dw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1977 年原刊印刷第 62 页式（1）给出严格小于 n 的素数倒数和，第 63 页式（3）右半在 “It is likely that” 下写明 n 趋于无穷时的上极限为正无穷。冻结命题保留这一定义和结论。若某个尾部全部满足 f(n)≤M，上极限就至多为 M。若每个尾部越过所有实数阈值，各尾部上确界同为正无穷，上极限亦为正无穷。因此证明目标会肯定原问，证明目标的否定则给出某个尾部的实数上界。原刊式（2）的一阶、二阶平均都趋于 1，随后记载 Hoheisel 给出正下极限。常数序列 1 已满足这些条件，足见它们不足以推出右半。Tao 的评语提出依赖素数元组猜想的思路。Left to Solve 的两项归约各留一个有理倒数和越界步骤待证。固定 Formal Conjectures 声明登记为开放。同版管理详情的来源、题型和标签与这些证据一致。",
+  "source_digest": "7bffd8730d8f029a42fad0b9ba793834897ff4c8b58b3eb77badae321837b196",
+  "target_id": "proposition"
+}
